@@ -1,52 +1,127 @@
-import java.util.Random;
-import java.util.Scanner;
+# 🎮 Guess The Number Game (Java)
 
-public class GuessTheNumberGame {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        Random random = new Random();
+## 📌 Project Overview
 
-        int totalScore = 0;
-        int maxRounds = 3;
-        int maxAttempts = 5;
+The **Guess The Number Game** is a simple, interactive, console-based game developed using Java. In this game, the computer randomly generates a number between 1 and 100, and the player has to guess the correct number within a limited number of attempts.
 
-        System.out.println("🎮 Welcome to the 'Guess the Number' Game!");
-        System.out.println("You have " + maxRounds + " rounds to play. Good luck!\n");
+The game consists of 3 rounds, with 5 attempts available in each round. Players receive points based on how quickly they guess the correct number. The final score is displayed after all rounds are completed.
 
-        for (int round = 1; round <= maxRounds; round++) {
-            int numberToGuess = random.nextInt(100) + 1;  // Random number between 1 to 100
-            int attemptsLeft = maxAttempts;
-            boolean guessedCorrectly = false;
+## ✨ Features
 
-            System.out.println("Round " + round + " of " + maxRounds);
-            System.out.println("Guess a number between 1 and 100. You have " + maxAttempts + " attempts.");
+- **Random Number Generation:** Generates a random number between 1 and 100.
+- **3 Game Rounds:** Players can participate in 3 rounds.
+- **Limited Attempts:** Each round provides a maximum of 5 attempts.
+- **Smart Hints:** Displays "Too High" or "Too Low" hints after every incorrect guess.
+- **Score System:** Awards higher points for guessing correctly with more attempts remaining.
+- **Total Score:** Calculates and displays the final score after all rounds.
+- **Interactive Gameplay:** Provides real-time feedback during the game.
 
-            while (attemptsLeft > 0) {
-                System.out.print("Enter your guess: ");
-                int userGuess = scanner.nextInt();
-                attemptsLeft--;
+## 🛠️ Technologies Used
 
-                if (userGuess == numberToGuess) {
-                    int scoreThisRound = attemptsLeft + 1; // More attempts left = higher score
-                    totalScore += scoreThisRound;
-                    System.out.println("Correct! You guessed the number!");
-                    System.out.println("You scored " + scoreThisRound + " points this round.\n");
-                    guessedCorrectly = true;
-                    break;
-                } else if (userGuess < numberToGuess) {
-                    System.out.println("Too low! Attempts left: " + attemptsLeft);
-                } else {
-                    System.out.println("Too high! Attempts left: " + attemptsLeft);
-                }
-            }
+- **Programming Language:** Java
+- **Java Packages:**
+  - `java.util.Random`
+  - `java.util.Scanner`
+- **Concepts:** Random Number Generation, Loops, Conditional Statements, User Input Handling.
 
-            if (!guessedCorrectly) {
-                System.out.println("You've used all attempts. The number was: " + numberToGuess + "\n");
-            }
-        }
+## 📂 Project Structure
 
-        System.out.println("Game Over! Your total score is: " + totalScore);
-        System.out.println("Hope you are enjoy this game. Thanks for playing!");
-        scanner.close();
-    }
-}
+```text
+Guess-The-Number-Game/
+│
+├── GuessTheNumberGame.java
+└── README.md
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Java Development Kit (JDK 8 or above)
+- VS Code, IntelliJ IDEA, Eclipse, or any Java-supported IDE.
+
+### Installation
+
+**Step 1: Clone the repository**
+
+```bash
+git clone https://github.com/your-username/Guess-The-Number-Game.git
+```
+
+**Step 2: Navigate to the project directory**
+
+```bash
+cd Guess-The-Number-Game
+```
+
+**Step 3: Compile the Java program**
+
+```bash
+javac GuessTheNumberGame.java
+```
+
+**Step 4: Run the game**
+
+```bash
+java GuessTheNumberGame
+```
+
+## 🎯 Game Rules
+
+1. The computer randomly selects a number between 1 and 100.
+2. The player gets 5 attempts to guess the correct number.
+3. After each incorrect guess:
+   - If the guess is too low, the game displays **"Too Low!"**
+   - If the guess is too high, the game displays **"Too High!"**
+4. If the player guesses correctly, points are awarded.
+5. If all 5 attempts are used, the correct number is revealed.
+6. The game continues for 3 rounds.
+7. The final score is displayed at the end.
+
+## 🏆 Scoring System
+
+Points are awarded based on the number of attempts remaining when the player guesses correctly.
+
+| Correct Guess | Points |
+|---|---:|
+| 1st Attempt | 5 |
+| 2nd Attempt | 4 |
+| 3rd Attempt | 3 |
+| 4th Attempt | 2 |
+| 5th Attempt | 1 |
+| Unsuccessful Round | 0 |
+
+**Maximum Possible Score: 15 Points**
+
+## 🧠 Java Concepts Used
+
+| Concept | Description |
+|---|---|
+| Random Class | Generates random numbers. |
+| Scanner Class | Takes input from the player. |
+| For Loop | Controls the 3 game rounds. |
+| While Loop | Controls the guessing attempts. |
+| If-Else Statements | Checks the player's guesses. |
+| Boolean Variables | Tracks whether the number was guessed correctly. |
+| Arithmetic Operators | Calculates the player's score. |
+
+## 🔮 Future Improvements
+
+- Add difficulty levels (Easy, Medium, Hard).
+- Add a replay option.
+- Implement a leaderboard.
+- Add input validation for invalid entries.
+- Display the correct answer and performance summary after each round.
+- Develop a graphical user interface (GUI).
+
+## 👨‍💻 Author
+
+**Your Name**
+
+## 📄 License
+
+This project is developed for educational purposes and Java programming practice.
+
+---
+
+⭐ If you like this project, consider giving it a star on GitHub!
